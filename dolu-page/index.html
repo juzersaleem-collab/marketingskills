@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolu: Toys built for big play, since 1975</title>
+<meta name="description" content="Playhouses, slides, ride-ons, pedal tractors and baby toys made in Türkiye by Dolu since 1975. Exported to 85 countries. Explore the 2026 collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#4AB8AB; --teal-d:#227A71; --teal-l:#DDF2EF;
+  --ink:#1C2B2A; --ink-2:#4B5C5A; --cream:#FBF7EF; --paper:#fff;
+  --sun:#F6C445; --sun-l:#FDF0C8; --rose:#F2A7A0; --sky:#CBE8F2;
+  --r:28px; --r-s:16px;
+  --display:"Fredoka",ui-rounded,system-ui,sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --wrap:min(1240px,92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+.eyebrow{font:600 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);display:inline-flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:600 1rem/1 var(--body);padding:1rem 1.4rem;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 0 var(--teal-d)}
+.btn-primary:hover{box-shadow:0 8px 0 var(--teal-d)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+
+/* NAV */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:.6rem .7rem .6rem 1.4rem;box-shadow:0 8px 30px rgba(28,43,42,.08);pointer-events:auto}
+.nav img{height:30px;width:auto}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-2);transition:color .2s}
+.nav ul a:hover{color:var(--teal-d)}
+.nav .btn{padding:.8rem 1.15rem;font-size:.92rem;box-shadow:none}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:118px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7.2vw,6.4rem);margin:1.1rem 0 1.4rem}
+.hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;color:var(--sun);z-index:-1}
+.hero p.lede{font-size:1.2rem;color:var(--ink-2);max-width:31rem;margin-bottom:2rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-art{position:relative;aspect-ratio:1/1.02}
+.hero-art .blob{position:absolute;inset:4% -6% -2% 6%;background:var(--teal);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;animation:morph 14s ease-in-out infinite}
+.hero-art .photo{position:absolute;inset:0 6% 6% 0;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -20px rgba(28,43,42,.35);transform:rotate(-2.5deg)}
+.hero-art .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-art .mini{position:absolute;right:-4%;bottom:-2%;width:44%;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 40px -14px rgba(28,43,42,.4);transform:rotate(4deg);animation:bob 6s ease-in-out infinite}
+.hero-art .mini img{aspect-ratio:1/1;object-fit:cover;object-position:60% 55%}
+.seal{position:absolute;left:-7%;top:4%;width:132px;height:132px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.3)}
+.seal svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.seal b{font:700 1.55rem/1 var(--display);text-align:center;color:var(--ink)}
+.seal b small{display:block;font:600 .62rem/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+@keyframes morph{50%{border-radius:58% 42% 55% 45%/42% 58% 42% 58%}}
+@keyframes bob{50%{transform:rotate(2deg) translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:520px;margin:1rem auto 0;width:92%}.seal{left:-3%;width:104px;height:104px}.seal b{font-size:1.2rem}}
+
+/* TICKER */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:1.05rem 0;margin-top:3rem;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.ticker-track{display:flex;gap:2.4rem;width:max-content;animation:scroll 38s linear infinite;font:600 1.35rem/1 var(--display)}
+.ticker-track span{display:inline-flex;align-items:center;gap:2.4rem;white-space:nowrap}
+.ticker-track i{width:12px;height:12px;border-radius:50%;background:var(--sun);display:inline-block}
+.ticker-track span:nth-child(3n+2) i{background:var(--teal)}
+.ticker-track span:nth-child(3n) i{background:var(--rose)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{padding:6.5rem 0 4rem}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.stat{background:var(--paper);border-radius:var(--r);padding:2rem 1.6rem 1.7rem;position:relative;overflow:hidden}
+.stat b{font:600 clamp(2.6rem,5vw,3.8rem)/1 var(--display);display:block;color:var(--teal-d)}
+.stat span{display:block;margin-top:.7rem;color:var(--ink-2);font-size:.98rem}
+.stat::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--c,var(--teal-l))}
+.stat:nth-child(2){--c:var(--sun-l)} .stat:nth-child(3){--c:#FBE1DE} .stat:nth-child(4){--c:var(--sky)}
+@media (max-width:860px){.stats .grid{grid-template-columns:1fr 1fr}}
+
+/* SECTION HEAD */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2.3rem,4.6vw,3.8rem);margin-top:.9rem;max-width:16ch}
+.sec-head p{max-width:30rem;color:var(--ink-2);font-size:1.07rem}
+
+/* COLLECTIONS */
+.collections{padding:3rem 0 6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+.chip{font:600 .92rem/1 var(--body);padding:.75rem 1.1rem;border-radius:999px;border:2px solid #E4DED2;background:transparent;color:var(--ink-2);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:1.1rem}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:#ddd;text-decoration:none;color:#fff;isolation:isolate;transition:opacity .35s,transform .35s}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(16,28,27,.78));z-index:1}
+.card:hover img{transform:scale(1.06)}
+.card .meta{position:absolute;left:1.3rem;right:1.3rem;bottom:1.15rem;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.card h3{font-size:1.55rem;font-weight:600}
+.card small{display:block;font-size:.86rem;opacity:.85;margin-top:.3rem;font-family:var(--body)}
+.card .go{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transform:translateY(6px);opacity:0;transition:all .3s}
+.card:hover .go{transform:none;opacity:1}
+.card .tag{position:absolute;top:1rem;left:1rem;z-index:2;background:var(--sun);color:var(--ink);font:700 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.45rem .7rem;border-radius:999px}
+.card.w2{grid-column:span 2}.card.h2{grid-row:span 2}
+.card.dim{opacity:.18;transform:scale(.98);pointer-events:none}
+@media (max-width:980px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.card.w2{grid-column:auto}.card.h2{grid-row:auto}}
+
+/* SPOTLIGHT */
+.spotlight{background:var(--teal);color:#fff;padding:6.5rem 0;border-radius:48px;margin:0 1.2vw;position:relative;overflow:hidden}
+.spotlight::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.07);right:-140px;top:-180px}
+.spotlight .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:center;position:relative}
+.spotlight .eyebrow{color:#fff}
+.spotlight h2{font-size:clamp(2.4rem,5vw,4.2rem);margin:1rem 0 1.2rem}
+.spotlight p{opacity:.92;font-size:1.08rem;max-width:30rem}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:2rem 0}
+.feats li{background:rgba(255,255,255,.14);border-radius:14px;padding:.8rem 1rem;font-weight:500;display:flex;gap:.6rem;align-items:center}
+.feats li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.specs{display:flex;gap:2rem;flex-wrap:wrap;font-size:.92rem;border-top:1px solid rgba(255,255,255,.3);padding-top:1.3rem}
+.specs b{display:block;font:600 1.3rem/1.1 var(--display)}
+.spot-media{position:relative}
+.spot-media .frame{border-radius:var(--r);overflow:hidden;background:#fff;border:8px solid #fff;box-shadow:0 40px 70px -30px rgba(0,0,0,.45)}
+.spot-media .frame img{width:100%;aspect-ratio:1191/909;object-fit:cover;transition:opacity .45s}
+.toggle{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:5px;display:flex;gap:4px;box-shadow:0 10px 24px -8px rgba(0,0,0,.3)}
+.toggle button{border:0;background:transparent;font:600 .9rem/1 var(--body);padding:.75rem 1.1rem;border-radius:999px;cursor:pointer;color:var(--ink-2);white-space:nowrap}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (max-width:900px){.spotlight .wrap{grid-template-columns:1fr}.spot-media{order:-1;margin-bottom:2rem}.feats{grid-template-columns:1fr}}
+
+/* AGES */
+.ages{padding:7rem 0 5rem}
+.age-track{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;position:relative}
+.age-track::before{content:"";position:absolute;left:4%;right:4%;top:37px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--teal) 0 14px,transparent 14px 24px);z-index:0}
+.age{position:relative;z-index:1}
+.age .dot{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:700 1.25rem/1 var(--display);background:var(--c);border:5px solid var(--cream);margin-bottom:1.2rem;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.age:hover .dot{transform:scale(1.1) rotate(-6deg)}
+.age .box{background:var(--paper);border-radius:var(--r);overflow:hidden}
+.age .box img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.age .txt{padding:1.2rem 1.3rem 1.4rem}
+.age h3{font-size:1.4rem;margin-bottom:.45rem}
+.age p{font-size:.94rem;color:var(--ink-2)}
+@media (max-width:900px){.age-track{grid-template-columns:1fr 1fr}.age-track::before{display:none}}
+@media (max-width:520px){.age-track{grid-template-columns:1fr}}
+
+/* HIGHLIGHTS RAIL */
+.rail-sec{padding:2rem 0 7rem;overflow:hidden}
+.rail-ctrl{display:flex;gap:.6rem}
+.rail-ctrl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.rail-ctrl button:hover{background:var(--ink);color:#fff}
+.rail{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(4vw,calc((100vw - 1240px)/2)) 1rem;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.prod{flex:0 0 300px;scroll-snap-align:start;background:var(--paper);border-radius:var(--r);overflow:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.prod:hover{transform:translateY(-6px) rotate(-.6deg)}
+.prod .pic{aspect-ratio:1/1;overflow:hidden;position:relative}
+.prod .pic img{width:100%;height:100%;object-fit:cover}
+.prod .age-pill{position:absolute;top:.9rem;right:.9rem;background:#fff;font:700 .8rem/1 var(--body);padding:.5rem .7rem;border-radius:999px}
+.prod .info{padding:1.15rem 1.3rem 1.4rem}
+.prod h3{font-size:1.3rem}
+.prod p{font-size:.9rem;color:var(--ink-2);margin-top:.35rem}
+
+/* QUALITY */
+.quality{padding:0 0 7rem}
+.q-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.1rem}
+.q-photo{border-radius:var(--r);overflow:hidden;position:relative;min-height:460px;background:#e9e9e9}
+.q-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.05)}
+.q-photo .cap{position:absolute;left:1.4rem;bottom:1.4rem;right:1.4rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:18px;padding:1.1rem 1.3rem;font-size:.95rem}
+.q-photo .cap b{font-family:var(--display);font-size:1.2rem;display:block}
+.q-side{background:var(--ink);color:#fff;border-radius:var(--r);padding:2.6rem 2.4rem}
+.q-side h2{font-size:clamp(2.1rem,3.8vw,3.1rem);margin:1rem 0 1.2rem}
+.q-side .eyebrow{color:var(--sun)}
+.q-side p{opacity:.8}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:2rem}
+.cert{border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:1rem 1.1rem}
+.cert b{font:600 1.15rem/1.1 var(--display);display:block;color:var(--sun)}
+.cert span{font-size:.85rem;opacity:.75}
+@media (max-width:900px){.q-grid{grid-template-columns:1fr}.q-photo{min-height:320px}}
+
+/* TRADE / CTA */
+.trade{padding:0 0 7rem}
+.trade-card{background:var(--sun);border-radius:48px;padding:clamp(2rem,5vw,4.5rem);display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;position:relative;overflow:hidden}
+.trade-card h2{font-size:clamp(2.4rem,5vw,4.2rem);margin:1rem 0 1.2rem}
+.trade-card .eyebrow{color:var(--ink)}
+.trade-card .eyebrow::before{background:var(--ink)}
+.trade-card > div > p{font-size:1.08rem;max-width:30rem}
+.ticks{list-style:none;margin-top:1.6rem;display:grid;gap:.6rem}
+.ticks li{display:flex;gap:.7rem;align-items:start}
+.ticks svg{flex:none;width:22px;height:22px;margin-top:2px}
+form.lead{background:#fff;border-radius:var(--r);padding:2rem;display:grid;gap:.9rem;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+form.lead h3{font-size:1.55rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{font-size:.82rem;font-weight:700;display:grid;gap:.35rem;color:var(--ink-2)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);border:2px solid #ECE6DA;border-radius:12px;padding:.8rem .9rem;background:var(--cream);transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+textarea{resize:vertical;min-height:90px}
+form.lead .btn{justify-content:center;width:100%;margin-top:.3rem}
+form.lead .fine{font-size:.8rem;color:var(--ink-2);text-align:center}
+@media (max-width:900px){.trade-card{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--ink);color:#fff;padding:5rem 0 2.5rem;border-radius:48px 48px 0 0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer img{height:40px;width:auto;margin-bottom:1.2rem}
+footer h4{font:600 1.05rem/1 var(--display);color:var(--sun);margin-bottom:1rem}
+footer p,footer li{font-size:.94rem;opacity:.78;list-style:none;line-height:1.9}
+footer a{text-decoration:none}
+footer a:hover{color:var(--teal)}
+.f-bottom{margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;opacity:.6}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Dolu home"><img src="img/logo.png" alt="Dolu"></a>
+    <ul>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#spotlight">Playhouses</a></li>
+      <li><a href="#ages">By age</a></li>
+      <li><a href="#quality">Quality</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#trade">Become a stockist</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">The 2026 collection</span>
+      <h1 class="rv" style="--d:.08s">Made for <span class="hl">big play<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 50 4, 120 4, 198 12" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span> and little hands.</h1>
+      <p class="lede rv" style="--d:.16s">Playhouses, slides, ride-ons, pedal tractors and first toys, made by Dolu in Türkiye since 1975 and played with in 85 countries.</p>
+      <div class="ctas rv" style="--d:.24s">
+        <a class="btn btn-primary" href="#collections">Explore the collection
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#trade">Request the trade catalogue</a>
+      </div>
+    </div>
+    <div class="hero-art rv" style="--d:.1s">
+      <div class="blob"></div>
+      <div class="photo"><img src="img/hero.jpg" alt="Two children gardening with Dolu shovel and rake" fetchpriority="high"></div>
+      <div class="mini"><img src="img/moto.jpg" alt="Toddler riding a Dolu foot-to-floor moto"></div>
+      <div class="seal" aria-label="Since 1975">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="DM Sans" font-weight="700" font-size="9.4" letter-spacing="3.2" fill="#1C2B2A"><textPath href="#c">• INDOOR • OUTDOOR • EVERY DAY • PLAY</textPath></text></svg>
+        <b><small>since</small>1975</b>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Playhouses <i></i></span><span>Slides &amp; playgrounds <i></i></span><span>Sand &amp; water tables <i></i></span><span>Ride-ons <i></i></span><span>Pedal tractors <i></i></span><span>Kitchens &amp; role play <i></i></span><span>Baby &amp; preschool <i></i></span><span>Building blocks <i></i></span>
+      <span>Playhouses <i></i></span><span>Slides &amp; playgrounds <i></i></span><span>Sand &amp; water tables <i></i></span><span>Ride-ons <i></i></span><span>Pedal tractors <i></i></span><span>Kitchens &amp; role play <i></i></span><span>Baby &amp; preschool <i></i></span><span>Building blocks <i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap grid">
+    <div class="stat rv"><b data-count="1975" data-plain>1975</b><span>Founded, and making toys and baby products ever since</span></div>
+    <div class="stat rv" style="--d:.08s"><b data-count="85">85</b><span>Countries where Dolu toys are sold today</span></div>
+    <div class="stat rv" style="--d:.16s"><b data-count="65" data-suffix="%">65%</b><span>Of everything we make is exported worldwide</span></div>
+    <div class="stat rv" style="--d:.24s"><b data-count="150" data-suffix="+">150+</b><span>Products across 11 categories in the 2026 range</span></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Collections</span><h2>Something for every corner of childhood.</h2></div>
+      <p>From the back garden to the playroom floor, every Dolu toy is built to be climbed on, ridden, splashed and loved for years.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter collections">
+      <button class="chip" aria-pressed="true" data-f="all">Everything</button>
+      <button class="chip" aria-pressed="false" data-f="outdoor">Garden &amp; outdoor</button>
+      <button class="chip" aria-pressed="false" data-f="ride">Ride-ons</button>
+      <button class="chip" aria-pressed="false" data-f="indoor">Role play</button>
+      <button class="chip" aria-pressed="false" data-f="baby">Baby &amp; preschool</button>
+    </div>
+    <div class="bento">
+      <a class="card w2 h2" data-c="outdoor" href="#spotlight"><span class="tag">Indoor + outdoor</span><img loading="lazy" src="img/firsthouse.jpg" alt="Children playing in My First House playhouse"><div class="meta"><div><h3>Playhouses</h3><small>Garden Playhouse, My First House, Playhouse</small></div><span class="go">→</span></div></a>
+      <a class="card w2" data-c="outdoor" href="#trade"><img loading="lazy" src="img/playground.jpg" alt="Children on the 4 in 1 Playground with swing and slide" style="object-position:50% 40%"><div class="meta"><div><h3>Slides &amp; playgrounds</h3><small>My 1st Slide, Water Slides, 4 in 1 and 7 in 1 Playgrounds</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="outdoor" href="#trade"><img loading="lazy" src="img/sandwater.jpg" alt="Kids pouring water at a sand and water table"><div class="meta"><div><h3>Sand &amp; water</h3><small>Activity tables, sand pits</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="outdoor" href="#trade"><img loading="lazy" src="img/beach.jpg" alt="Girl with a beach wheelbarrow set at the seaside" style="object-position:30% 50%"><div class="meta"><div><h3>Summer &amp; beach</h3><small>Beach sets, water toys</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="ride" href="#trade"><img loading="lazy" src="img/trike.jpg" alt="Toddler on a Dolu trike" style="object-position:40% 50%"><div class="meta"><div><h3>Trikes &amp; ride-ons</h3><small>Foot-to-floor, trikes, pedal cars</small></div><span class="go">→</span></div></a>
+      <a class="card w2" data-c="ride" href="#trade"><span class="tag">Pedal powered</span><img loading="lazy" src="img/tractor2.jpg" alt="Boy driving a blue pedal tractor in a garden"><div class="meta"><div><h3>Pedal tractors</h3><small>With trailers, loaders and excavators</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="outdoor" href="#trade"><img loading="lazy" src="img/swing.jpg" alt="Toddler on a Dolu baby swing" style="object-position:30% 50%"><div class="meta"><div><h3>Swings &amp; rockers</h3><small>3-in-1 swings, rockers, fences</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="indoor" href="#trade"><img loading="lazy" src="img/kitchen.jpg" alt="Two girls cooking at the XL Kitchen Set"><div class="meta"><div><h3>Kitchens &amp; role play</h3><small>Kitchens, vanity, doctor, tools</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="ride indoor" href="#trade"><img loading="lazy" src="img/dumper.jpg" alt="Boy playing with a giant yellow dump truck in the sand" style="object-position:50% 80%"><div class="meta"><div><h3>Trucks &amp; garages</h3><small>Giant trucks, loaders, multi-level garages, roadway sets</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="baby" href="#ages"><img loading="lazy" src="img/balltower.jpg" alt="Baby playing with the Dolu Ball Tower"><div class="meta"><div><h3>Baby &amp; preschool</h3><small>Shape sorters, stacking, ball towers</small></div><span class="go">→</span></div></a>
+      <a class="card" data-c="baby indoor" href="#ages"><img loading="lazy" src="img/blocks.jpg" alt="Girl building with Giant Bricks" style="object-position:50% 85%"><div class="meta"><div><h3>Building blocks</h3><small>Jumblocks, Big Blocks, Giant Bricks</small></div><span class="go">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT -->
+<section class="spotlight" id="spotlight">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Spotlight · Garden Playhouse</span>
+      <h2>A whole little world behind one front door.</h2>
+      <p>Our most detailed playhouse yet, designed for the garden and just as at home in the playroom. Every window, shutter and flowerpot invites another story.</p>
+      <ul class="feats">
+        <li>Sliding shutters</li>
+        <li>Electronic doorbell</li>
+        <li>Battery-operated light</li>
+        <li>Chalkboard door</li>
+        <li>Post box</li>
+        <li>Trellis with flowerpots</li>
+        <li>A pet gate for the family dog</li>
+        <li>Picnic set option</li>
+      </ul>
+      <div class="specs">
+        <div><b>127 × 140 × 107.5 cm</b>Assembled size</div>
+        <div><b>24m+</b>Recommended age</div>
+        <div><b>Indoor &amp; outdoor</b>Use</div>
+      </div>
+    </div>
+    <div class="spot-media rv" style="--d:.12s">
+      <div class="frame"><img id="spotImg" src="img/playhouse2.jpg" alt="Garden Playhouse with sliding shutters, doorbell, chalkboard and flowerpots"></div>
+      <div class="toggle" role="group" aria-label="Choose Garden Playhouse version">
+        <button aria-pressed="true" data-src="img/playhouse2.jpg" data-alt="Garden Playhouse with sliding shutters, doorbell, chalkboard and flowerpots">Garden Playhouse</button>
+        <button aria-pressed="false" data-src="img/playhouse.jpg" data-alt="Garden Playhouse picnic set with two chairs and a table">With picnic set</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGES -->
+<section class="ages" id="ages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Grows with them</span><h2>From first wobbles to first harvest.</h2></div>
+      <p>Every product is marked with its recommended age, so it's easy to find the right toy for each stage.</p>
+    </div>
+    <div class="age-track">
+      <div class="age rv"><div class="dot" style="--c:var(--sky)">12m+</div><div class="box"><img loading="lazy" src="img/push.jpg" alt="Parent pushing a toddler in the Baby Evolution Car"><div class="txt"><h3>First rides</h3><p>Baby Evolution Car, Rocking Unicorn 2 in 1 and push-along foot-to-floor cars.</p></div></div></div>
+      <div class="age rv" style="--d:.08s"><div class="dot" style="--c:#FBE1DE">18m+</div><div class="box"><img loading="lazy" src="img/baby.jpg" alt="Baby playing with a Dolu activity cube"><div class="txt"><h3>Stack, sort, build</h3><p>Stacking cups, shape sorters and chunky Giant Bricks for busy hands.</p></div></div></div>
+      <div class="age rv" style="--d:.16s"><div class="dot" style="--c:var(--sun-l)">24m+</div><div class="box"><img loading="lazy" src="img/slide.jpg" alt="Girl on a Dolu water slide"><div class="txt"><h3>Big outdoors</h3><p>Playhouses, slides, the 7 in 1 Playground and the 3-level Big Garage.</p></div></div></div>
+      <div class="age rv" style="--d:.24s"><div class="dot" style="--c:var(--teal-l)">36m+</div><div class="box"><img loading="lazy" src="img/tractor.jpg" alt="Girl driving a green pedal tractor with loader and trailer"><div class="txt"><h3>Bigger adventures</h3><p>Pedal tractors with excavators, the XL Kitchen Set and the Jumbo Easel.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RAIL -->
+<section class="rail-sec" id="highlights">
+  <div class="wrap sec-head">
+    <div><span class="eyebrow">2026 highlights</span><h2>Bestsellers worth a closer look.</h2></div>
+    <div class="rail-ctrl"><button aria-label="Scroll left" data-dir="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button aria-label="Scroll right" data-dir="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail">
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/backcar.jpg" alt="Toddler driving a white Dolu pedal car" style="object-position:55% 50%"></div><div class="info"><h3>Pedal Car</h3><p>A classic racer with chunky wheels and a real steering wheel.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/rocker.jpg" alt="Baby on a yellow Dolu rocker"><span class="age-pill">Assorted colours</span></div><div class="info"><h3>Rocker</h3><p>Soft-curved, stable rocking fun indoors or out.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/garage.jpg" alt="Boy playing with Dolu Garage 3 Levels"><span class="age-pill">24m+</span></div><div class="info"><h3>Garage 3 Levels</h3><p>Ramps, a lift and two cars included.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/truck.jpg" alt="Boy filling a giant Dolu tipper truck with soil" style="object-position:70% 70%"></div><div class="info"><h3>Tipper Truck</h3><p>A heavy-duty hauler for the sandpit and beyond.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/vanity.jpg" alt="Girl at the Dolu Vanity Table and Stool Set" style="object-position:75% 50%"></div><div class="info"><h3>Vanity Table &amp; Stool</h3><p>A mirror, drawers and a stool all of her own.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/doctor.jpg" alt="Child playing doctor with the Dolu Doctor Play Set" style="object-position:45% 50%"></div><div class="info"><h3>Doctor Play Set</h3><p>Everything for a check-up, packed in a carry case.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/tools.jpg" alt="Boy using the Dolu Tool Set with Toolbox" style="object-position:35% 50%"><span class="age-pill">30 pcs</span></div><div class="info"><h3>Tool Set with Toolbox</h3><p>Real-feel tools for little builders.</p></div></article>
+    <article class="prod"><div class="pic"><img loading="lazy" src="img/desk.jpg" alt="Girl drawing at the Dolu Study Desk With Lid" style="object-position:60% 60%"><span class="age-pill">36m+</span></div><div class="info"><h3>Study Desk With Lid</h3><p>Storage under the lid, space to create on top.</p></div></article>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section class="quality" id="quality">
+  <div class="wrap q-grid">
+    <div class="q-photo rv"><img loading="lazy" src="img/factory.jpg" alt="Aerial view of the Dolu factory in Ergene, Tekirdağ"><div class="cap"><b>Made in Ergene, Tekirdağ</b>Our factory designs, moulds and packs every product under one roof.</div></div>
+    <div class="q-side rv" style="--d:.1s">
+      <span class="eyebrow">Safety first, always</span>
+      <h2>Tested by the labs parents trust.</h2>
+      <p>Every Dolu product complies with the relevant toy safety regulations and is tested by independent laboratories such as SGS and Intertek. The materials we use are safe for children and for the environment, and our factory is regularly audited by global customers' third-party auditors for ethical, technical and security standards.</p>
+      <div class="certs">
+        <div class="cert"><b>SGS &amp; Intertek</b><span>Independent lab testing</span></div>
+        <div class="cert"><b>BSCI</b><span>Business Social Compliance</span></div>
+        <div class="cert"><b>ISO 9001:2015</b><span>Quality management</span></div>
+        <div class="cert"><b>ISO 14001:2015</b><span>Environmental management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADE -->
+<section class="trade" id="trade">
+  <div class="wrap">
+    <div class="trade-card">
+      <div class="rv">
+        <span class="eyebrow">For retailers &amp; distributors</span>
+        <h2>Bring Dolu to your shelves.</h2>
+        <p>Join partners in 85 countries. Ask for the full 2026 catalogue and we'll come back with pricing, availability and logistics for your market.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Full trade data on every product: EAN, carton size and volume, units per carton and weight</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Retail-ready packaging: printed boxes, window boxes, nets and display units</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>New products, new ideas and more capacity every year</li>
+        </ul>
+      </div>
+      <form class="lead rv" style="--d:.1s" id="leadForm">
+        <h3>Request the 2026 catalogue</h3>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Company<input name="company" required autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Country<input name="country" required autocomplete="country-name"></label>
+        </div>
+        <label>I'm a
+          <select name="type"><option>Retailer</option><option>Distributor / importer</option><option>Online store</option><option>Other</option></select>
+        </label>
+        <label>Categories you're interested in<textarea name="msg" placeholder="e.g. playhouses, pedal tractors, baby & preschool"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send request
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fine">Opens your email app, addressed to info@dolu.com.tr</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><img src="img/logo-white.png" alt="Dolu"><p>Toys and baby products made in Türkiye since 1975, for children in 85 countries.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#collections">Collections</a></li><li><a href="#spotlight">Playhouses</a></li><li><a href="#ages">Shop by age</a></li><li><a href="#highlights">2026 highlights</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#quality">Quality &amp; safety</a></li><li><a href="#trade">Become a stockist</a></li><li><a href="https://www.dolu.com.tr" target="_blank" rel="noopener">dolu.com.tr</a></li></ul></div>
+      <div><h4>Contact</h4><p>Dolu Oyuncak San. ve Tic. A.Ş.<br>Vakıflar OSB Mh. Güvem Sk. No: 1/1<br>Ergene 59930 / Tekirdağ / Türkiye<br><a href="tel:+902128759020">+90 212 875 90 20</a><br><a href="mailto:info@dolu.com.tr">info@dolu.com.tr</a></p></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 Dolu Oyuncak San. ve Tic. A.Ş.</span><span>Colours may vary from images.</span></div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Count-up stats
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',start='plain' in el.dataset?1900:0;
+  if(reduce)return; const t0=performance.now(),dur=1400;
+  (function step(t){const p=Math.min(1,(t-t0)/dur),v=Math.round(start+(end-start)*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)})(t0);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// Collection filter
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));
+  const f=ch.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('dim',f!=='all'&&!c.dataset.c.split(' ').includes(f)));
+}));
+
+// Spotlight toggle
+const spot=document.getElementById('spotImg');
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  spot.style.opacity=0;
+  setTimeout(()=>{spot.src=b.dataset.src;spot.alt=b.dataset.alt;spot.onload=()=>spot.style.opacity=1},220);
+}));
+
+// Rail arrows
+const rail=document.getElementById('rail');
+document.querySelectorAll('.rail-ctrl button').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.dir*320,behavior:'smooth'})));
+
+// Lead form -> email
+document.getElementById('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const body=`Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nCountry: ${d.country}\nType: ${d.type}\n\nInterested in: ${d.msg||'-'}`;
+  location.href=`mailto:info@dolu.com.tr?subject=${encodeURIComponent('2026 catalogue request – '+d.company)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
